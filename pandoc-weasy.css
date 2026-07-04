@@ -1,0 +1,424 @@
+@page {
+    size: A4;
+    margin: 2.2cm 2cm 2.4cm 2cm;
+
+    @bottom-center {
+        content: counter(page);
+        font-size: 9pt;
+        color: #666;
+    }
+
+    @top-left {
+        content: string(chapter);
+        font-size: 9pt;
+        color: #666;
+    }
+}
+
+html {
+    font-size: 11pt;
+}
+
+body {
+    font-family:
+        "Inter",
+        "IBM Plex Sans",
+        "Helvetica Neue",
+        Helvetica,
+        Arial,
+        sans-serif;
+
+    line-height: 1.6;
+    color: #222;
+    text-align: justify;
+
+    widows: 2;
+    orphans: 2;
+
+    hyphens: auto;
+
+}
+
+/* ==========================================================================
+   Headings
+   ========================================================================== */
+
+h1, h2, h3, h4, h5, h6 {
+    font-family:
+        "Source Sans Pro",
+        "Noto Sans",
+        sans-serif;
+
+    font-weight: 600;
+
+    margin-top: 1.6em;
+    margin-bottom: .5em;
+
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: 2em;
+
+    string-set: chapter content();
+
+    border-bottom: 2px solid #333;
+    padding-bottom: .3em;
+
+}
+
+h2 {
+    font-size: 1.5em;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: .2em;
+}
+
+h3 {
+    font-size: 1.25em;
+}
+
+h4 {
+    font-size: 1.1em;
+}
+
+h5,
+h6 {
+    font-size: 1em;
+}
+
+/* ==========================================================================
+   Paragraphs
+   ========================================================================== */
+
+p {
+    margin: .6em 0;
+}
+
+/* ==========================================================================
+   Lists
+   ========================================================================== */
+
+ul,
+ol {
+    margin: .5em 0 .8em 1.5em;
+}
+
+li {
+    margin: .25em 0;
+}
+
+/* ==========================================================================
+   Links
+   ========================================================================== */
+
+a {
+    color: #0050aa;
+    text-decoration: none;
+}
+
+a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 85%;
+    color: #666;
+}
+
+/* ==========================================================================
+   Images
+   ========================================================================== */
+
+img {
+    display: block;
+
+    max-width: 100%;
+    height: auto;
+
+    margin: 1em auto;
+
+    break-inside: avoid;
+}
+
+/* ==========================================================================
+   Figures
+   ========================================================================== */
+
+figure {
+    text-align: center;
+    break-inside: avoid;
+}
+
+figcaption {
+    font-size: .9em;
+    color: #555;
+    margin-top: .5em;
+}
+
+/* ==========================================================================
+   Tables
+   ========================================================================== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1em 0;
+    font-size: .95em;
+}
+
+thead {
+    display: table-header-group;
+}
+
+tbody {
+    break-inside: auto;
+}
+
+tfoot {
+    display: table-footer-group;
+}
+
+tr {
+    break-inside: avoid;
+}
+
+th {
+    background: #eeeeee;
+    font-weight: bold;
+}
+
+th,
+td {
+    border: 1px solid #bbbbbb;
+    padding: .45em .6em;
+    vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+    background: #fafafa;
+}
+
+/* ==========================================================================
+   Blockquotes
+   ========================================================================== */
+
+blockquote {
+    margin: 1em 0;
+    padding: .4em 1em;
+
+    border-left: 5px solid #4a90e2;
+
+    background: #f6f8fa;
+
+    color: #444;
+
+    break-inside: avoid;
+}
+
+/* ==========================================================================
+   Horizontal Rule
+   ========================================================================== */
+
+hr {
+    border: none;
+    border-top: 1px solid #bbb;
+    margin: 2em 0;
+}
+
+/* ==========================================================================
+   Inline Code
+   ========================================================================== */
+
+code {
+    font-family:
+        "JetBrains Mono",
+        "Fira Code",
+        "Source Code Pro",
+        monospace;
+
+    background: #f5f5f5;
+    border-radius: 3px;
+    padding: .12em .28em;
+    font-size: .92em;
+}
+
+/* ==========================================================================
+   Code Blocks
+   ========================================================================== */
+
+pre {
+    background: #f8f8f8;
+
+    border: 1px solid #dddddd;
+
+    border-radius: 6px;
+
+    padding: 1em;
+
+    overflow-wrap: anywhere;
+
+    white-space: pre-wrap;
+
+    font-size: .9em;
+
+    line-height: 1.4;
+
+    break-inside: avoid;
+}
+
+pre code {
+    background: transparent;
+    padding: 0;
+}
+
+/* ==========================================================================
+   Definition Lists
+   ========================================================================== */
+
+dt {
+    font-weight: bold;
+}
+
+dd {
+    margin-left: 1.5em;
+    margin-bottom: .5em;
+}
+
+/* ==========================================================================
+   Footnotes
+   ========================================================================== */
+
+.footnotes {
+    font-size: .9em;
+    border-top: 1px solid #ddd;
+    margin-top: 2em;
+    padding-top: 1em;
+}
+
+/* ==========================================================================
+   Table of Contents
+   ========================================================================== */
+
+nav#TOC {
+    page-break-after: always;
+}
+
+nav#TOC ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+nav#TOC li {
+    margin: .25em 0;
+}
+
+nav#TOC a {
+    color: black;
+}
+
+/* ==========================================================================
+   Pandoc Syntax Highlighting
+   ========================================================================== */
+
+.sourceCode {
+    margin: 1em 0;
+}
+
+.sourceCode pre {
+    margin: 0;
+}
+
+/* ==========================================================================
+   Admonition-like Divs
+   ========================================================================== */
+
+div.note,
+div.tip,
+div.warning,
+div.important {
+    border-left: 5px solid;
+    padding: .8em 1em;
+    margin: 1em 0;
+    break-inside: avoid;
+}
+
+div.note {
+    border-color: #2196f3;
+    background: #eef7ff;
+}
+
+div.tip {
+    border-color: #4caf50;
+    background: #effcf2;
+}
+
+div.warning {
+    border-color: #ff9800;
+    background: #fff6e8;
+}
+
+div.important {
+    border-color: #e53935;
+    background: #fff1f1;
+}
+
+/* ==========================================================================
+   Page Break Utilities
+   ========================================================================== */
+
+.pagebreak {
+    break-before: page;
+    page-break-before: always;
+}
+
+.nobreak {
+    break-inside: avoid;
+}
+
+.break-before {
+    page-break-before: always;
+}
+
+.break-after {
+    page-break-after: always;
+}
+
+/* ==========================================================================
+   Title Block
+   ========================================================================== */
+
+.title {
+    text-align: center;
+    font-size: 2.4em;
+    margin-top: 4cm;
+    margin-bottom: .4em;
+}
+
+.author {
+    text-align: center;
+    font-size: 1.2em;
+    color: #555;
+}
+
+.date {
+    text-align: center;
+    color: #777;
+    margin-top: 1em;
+}
+
+/* ==========================================================================
+   Print Refinements
+   ========================================================================== */
+
+h2,
+h3,
+h4 {
+    break-after: avoid;
+}
+
+figure,
+pre,
+blockquote {
+    break-inside: avoid;
+}
+
+table {
+    break-inside: auto;
+}
